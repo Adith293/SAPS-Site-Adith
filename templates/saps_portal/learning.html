@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row mb-5 text-center fade-in-up">
+        <div class="col-12">
+            <h2 class="display-4 fw-bold text-glow">Learning Module</h2>
+            <p class="text-white-50">Access tutorials, recorded sessions, and raw data for analysis.</p>
+        </div>
+    </div>
+
+    <div class="row justify-content-center fade-in-up" style="animation-delay: 0.2s;">
+        <div class="col-lg-10">
+            <div class="accordion" id="learningAccordion">
+
+                <!-- Tutorials Section -->
+                <div class="accordion-item glass-card mb-3 border-0 p-0 overflow-hidden">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button bg-transparent text-white fw-bold collapsed" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                            <i class="fas fa-graduation-cap me-3 text-accent"></i> Tutorials & Guides
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#learningAccordion">
+                        <div class="accordion-body border-top border-white border-opacity-10">
+                            {% regroup materials|dictsort:"type" by type as type_list %}
+                            <!-- We should ideally filter in view, but for now lets iterate -->
+                            <div class="list-group list-group-flush">
+                                {% for material in materials %}
+                                {% if material.type == 'TUTORIAL' %}
+                                <div
+                                    class="list-group-item bg-transparent text-white border-bottom border-white border-opacity-10 d-flex justify-content-between align-items-center px-0">
+                                    <div>
+                                        <h6 class="mb-0">{{ material.title }}</h6>
+                                        <small class="text-white-50">{{ material.description }}</small>
+                                    </div>
+                                    <a href="{{ material.file.url }}" class="btn btn-sm btn-outline-glow rounded-pill"
+                                        download>Download</a>
+                                </div>
+                                {% endif %}
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recorded Sessions Section -->
+                <div class="accordion-item glass-card mb-3 border-0 p-0 overflow-hidden">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button bg-transparent text-white fw-bold collapsed" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                            <i class="fas fa-video me-3 text-accent"></i> Recorded Sessions
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#learningAccordion">
+                        <div class="accordion-body border-top border-white border-opacity-10">
+                            <div class="list-group list-group-flush">
+                                {% for material in materials %}
+                                {% if material.type == 'SESSION' %}
+                                <div
+                                    class="list-group-item bg-transparent text-white border-bottom border-white border-opacity-10 d-flex justify-content-between align-items-center px-0">
+                                    <div>
+                                        <h6 class="mb-0">{{ material.title }}</h6>
+                                        <small class="text-white-50">{{ material.description }}</small>
+                                    </div>
+                                    <a href="{{ material.file.url }}" class="btn btn-sm btn-outline-glow rounded-pill"
+                                        download>Download</a>
+                                </div>
+                                {% endif %}
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Analysis Section -->
+                <div class="accordion-item glass-card mb-3 border-0 p-0 overflow-hidden">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button bg-transparent text-white fw-bold collapsed" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                            <i class="fas fa-chart-line me-3 text-accent"></i> Data Analysis
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#learningAccordion">
+                        <div class="accordion-body border-top border-white border-opacity-10">
+                            <div class="list-group list-group-flush">
+                                {% for material in materials %}
+                                {% if material.type == 'DATA' %}
+                                <div
+                                    class="list-group-item bg-transparent text-white border-bottom border-white border-opacity-10 d-flex justify-content-between align-items-center px-0">
+                                    <div>
+                                        <h6 class="mb-0">{{ material.title }}</h6>
+                                        <small class="text-white-50">{{ material.description }}</small>
+                                    </div>
+                                    <a href="{{ material.file.url }}" class="btn btn-sm btn-outline-glow rounded-pill"
+                                        download>Download CSV/XLS</a>
+                                </div>
+                                {% endif %}
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .accordion-button:not(.collapsed) {
+        color: var(--accent-glow);
+        background: rgba(123, 44, 191, 0.1);
+        box-shadow: none;
+    }
+
+    .accordion-button::after {
+        filter: invert(1);
+    }
+
+    .accordion-button:focus {
+        box-shadow: none;
+    }
+</style>
+{% endblock %}

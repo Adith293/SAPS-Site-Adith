@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row mb-5 text-center fade-in-up">
+        <div class="col-12">
+            <h2 class="display-4 fw-bold text-glow">Deep Space Archives</h2>
+            <p class="text-white-50">Documentaries and observational footage from the SAPS team.</p>
+        </div>
+    </div>
+
+    <div class="row fade-in-up" style="animation-delay: 0.2s;" data-masonry='{"percentPosition": true }'>
+        {% for video in videos %}
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="glass-card p-0 overflow-hidden">
+                <div class="ratio ratio-16x9">
+                    <iframe src="{{ video.embed_url }}" allowfullscreen></iframe>
+                </div>
+                <div class="p-3">
+                    <h5 class="h6 fw-bold mb-1">{{ video.title }}</h5>
+                    <div class="d-flex justify-content-between align-items-center small text-white-50">
+                        <span><i class="fas fa-user-circle me-1"></i> {{ video.creator.username }}</span>
+                        <span>{{ video.created_at|date:"M d, Y" }}</span>
+                    </div>
+                    {% if video.description %}
+                    <p class="small mt-2 mb-0 text-white-50">{{ video.description }}</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center">
+            <p>No archives found.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Masonry script (if not using CSS columns) - We will use a simple CSS column fallback via Bootstrap Masonry if available, or just grid which works fine for video cards of same height. 
+Actually, standard grid is safer since videos are usually 16:9. Let's stick to standard grid for consistent layout but make it look nice. -->
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load account socialaccount %}
+
+{% block content %}
+<div class="container h-100 d-flex align-items-center justify-content-center mt-5 pt-5" style="min-height: 80vh;">
+    <div class="glass-card p-5 fade-in-up" style="max-width: 450px; width: 100%;">
+        <div class="text-center mb-4">
+            <i class="fas fa-meteor fa-3x text-accent mb-3 floating-element"></i>
+            <h2 class="h3 fw-bold">{% trans "Sign In" %}</h2>
+            <p class="text-white-50 small">Enter credentials to access the portal</p>
+        </div>
+
+        {% get_providers as socialaccount_providers %}
+
+        {% if socialaccount_providers %}
+        <div class="mb-4 text-center">
+            <a href="{% provider_login_url 'google' %}"
+                class="btn btn-light w-100 rounded-pill d-flex align-items-center justify-content-center gap-2 py-2 fw-bold">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google"
+                    width="20">
+                Continue with Google
+            </a>
+        </div>
+
+        <div class="d-flex align-items-center mb-4">
+            <hr class="flex-grow-1 border-secondary opacity-25">
+            <span class="px-3 text-white-50 small">OR</span>
+            <hr class="flex-grow-1 border-secondary opacity-25">
+        </div>
+        {% endif %}
+
+        <form class="login" method="POST" action="{% url 'account_login' %}">
+            {% csrf_token %}
+            {% for field in form %}
+            <div class="mb-3">
+                <label class="form-label small text-white-50">{{ field.label }}</label>
+                <input type="{{ field.field.widget.input_type }}" name="{{ field.name }}"
+                    class="w-100 p-2 rounded-3 text-white border border-secondary border-opacity-25 bg-transparent-dark"
+                    placeholder="{{ field.label }}" {% if field.value %}value="{{ field.value }}" {% endif %}>
+                {{ field.errors }}
+            </div>
+            {% endfor %}
+            {% if redirect_field_value %}
+            <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}" />
+            {% endif %}
+
+            <div class="d-grid mt-4">
+                <button class="btn btn-glow rounded-pill py-2 fw-bold" type="submit">{% trans "Enter Portal" %}</button>
+            </div>
+        </form>
+
+        <div class="text-center mt-4 pt-3 border-top border-secondary border-opacity-10">
+            <a href="{% url 'account_reset_password' %}"
+                class="small text-white-50 text-decoration-none d-block mb-2">Forgot Coordinates (Password)?</a>
+            <p class="small text-white-50 mb-0">
+                New recruit? <a href="{% url 'account_signup' %}" class="text-accent fw-bold text-decoration-none">Join
+                    SAPS</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

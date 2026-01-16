@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4 mb-5">
+    <div class="row fade-in-up">
+        <div class="col-12 text-center mb-4">
+            <h2 class="display-5 fw-bold text-glow">Stellarium Sky Map</h2>
+            <p class="text-white-50">Explore the stars in real-time. Use your mouse to navigate.</p>
+        </div>
+
+        <div class="col-12">
+            <div class="glass-card p-2 overflow-hidden" style="height: 80vh;">
+                <iframe src="https://stellarium-web.org/" class="w-100 h-100 border-0 rounded-3"
+                    allow="geolocation"></iframe>
+            </div>
+            <div class="text-center mt-3">
+                <small class="text-white-50">Powered by Stellarium Web &bull; Use fullscreen for best experience</small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

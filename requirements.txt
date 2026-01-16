@@ -1,0 +1,8 @@
+Django>=5.0
+gunicorn
+psycopg2-binary
+mysqlclient
+django-allauth
+google-auth-oauthlib
+requests
+Pillow

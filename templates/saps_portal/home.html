@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section position-relative">
+    <div class="container position-relative z-2 mt-5 pt-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 text-center">
+                <span
+                    class="d-inline-block py-1 px-3 rounded-pill bg-transparent-dark border border-white border-opacity-25 mb-3 fade-in-up"
+                    style="animation-delay: 0.1s;">
+                    <small class="orbitron text-accent">St. Joseph's Astrophysics Society</small>
+                </span>
+                <h1 class="display-1 fw-bold mb-4 text-glow fade-in-up" style="animation-delay: 0.3s;">
+                    EXPLORE THE <span class="text-accent">COSMOS</span>
+                </h1>
+                <p class="lead text-white-50 mb-5 mx-auto fade-in-up" style="max-width: 600px; animation-delay: 0.5s;">
+                    Join a community of stargazers, researchers, and space enthusiasts.
+                    Access exclusive events, high-quality observational data, and student-led documentaries.
+                </p>
+                <div class="d-flex justify-content-center gap-3 fade-in-up" style="animation-delay: 0.7s;">
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'dashboard' %}" class="btn btn-glow btn-lg rounded-pill px-5">Enter Portal</a>
+                    {% else %}
+                    <a href="{% url 'account_login' %}" class="btn btn-glow btn-lg rounded-pill px-5">Start Journey</a>
+                    <a href="{% url 'account_signup' %}" class="btn btn-outline-glow btn-lg rounded-pill px-5">Join
+                        SAPS</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Grid -->
+<div class="container mb-5 pb-5">
+    <div class="row g-4">
+        <div class="col-md-4 fade-in-up" style="animation-delay: 0.9s;">
+            <div class="glass-card h-100 text-center p-4">
+                <div class="mb-3">
+                    <img src="{% static 'images/live_events.png' %}" alt="Live Events"
+                        class="img-fluid floating-element" style="max-height: 80px; width: auto;">
+                </div>
+                <h3 class="h4 mb-3">Live Events</h3>
+                <p class="text-white-50">Star parties, workshops, and expert guest lectures tailored for students.</p>
+            </div>
+        </div>
+        <div class="col-md-4 fade-in-up" style="animation-delay: 1.1s;">
+            <div class="glass-card h-100 text-center p-4">
+                <div class="mb-3">
+                    <img src="{% static 'images/video_library.png' %}" alt="Video Library"
+                        class="img-fluid floating-element" style="max-height: 80px; width: auto;">
+                </div>
+                <h3 class="h4 mb-3">Video Library</h3>
+                <p class="text-white-50">Curated documentaries and recordings of our observational sessions.</p>
+            </div>
+        </div>
+        <div class="col-md-4 fade-in-up" style="animation-delay: 1.3s;">
+            <div class="glass-card h-100 text-center p-4">
+                <div class="mb-3">
+                    <img src="{% static 'images/research_tools.png' %}" alt="Research Tools"
+                        class="img-fluid floating-element" style="max-height: 80px; width: auto;">
+                </div>
+                <h3 class="h4 mb-3">Research Tools</h3>
+                <p class="text-white-50">Access observational data and interactive tools like Stellarium.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Script to init particles -->
+<script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        await checkParticles();
+    });
+
+    async function checkParticles() {
+        if (window.tsParticles) {
+            await tsParticles.load("stars-container", {
+                fpsLimit: 60,
+                particles: {
+                    number: { value: 100, density: { enable: true, area: 800 } },
+                    color: { value: "#ffffff" },
+                    shape: { type: "circle" },
+                    opacity: { value: 0.5, random: true },
+                    size: { value: 2, random: true },
+                    move: { enable: true, speed: 0.5, direction: "none", random: true, straight: false, outModes: "out" }
+                },
+                interactivity: {
+                    events: { onHover: { enable: true, mode: "bubble" } },
+                    modes: { bubble: { distance: 200, size: 4, duration: 2, opacity: 0.8 } }
+                },
+                detectRetina: true,
+                background: {
+                    color: "transparent"
+                }
+            });
+        }
+    }
+</script>
+{% endblock %}

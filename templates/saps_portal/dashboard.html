@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row mb-4 animate-fade-in-up">
+        <div class="col-12">
+            <h2 class="display-5 fw-bold text-white mb-0">Welcome back, <span class="text-accent">{{
+                    user.first_name|default:user.username }}</span>!</h2>
+            <p class="text-white-50">Here is your mission briefing for today.</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Main Content Area -->
+        <div class="col-lg-8">
+
+            <!-- Upcoming Activities -->
+            <section class="mb-5 fade-in-up" style="animation-delay: 0.2s;">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 class="h4 border-start border-4 border-primary ps-3 mb-0">Upcoming Mission Data</h3>
+                    <a href="{% url 'activities' %}" class="btn btn-sm btn-outline-glow rounded-pill px-3">View All</a>
+                </div>
+
+                {% if latest_events %}
+                <div class="row g-3">
+                    {% for event in latest_events %}
+                    <div class="col-12">
+                        <div class="glass-card p-3 d-flex align-items-center gap-3">
+                            {% if event.image %}
+                            <img src="{{ event.image.url }}" alt="{{ event.title }}" class="rounded-3 object-fit-cover"
+                                style="width: 80px; height: 80px;">
+                            {% else %}
+                            <div class="rounded-3 d-flex align-items-center justify-content-center bg-transparent-dark"
+                                style="width: 80px; height: 80px;">
+                                <i class="fas fa-meteor fa-2x text-accent"></i>
+                            </div>
+                            {% endif %}
+                            <div class="flex-grow-1">
+                                <h5 class="mb-1 fw-bold">{{ event.title }}</h5>
+                                <div class="text-white-50 small mb-2">
+                                    <span class="me-3"><i class="far fa-clock text-accent me-1"></i> {{
+                                        event.date|date:"M j, g:i a" }}</span>
+                                    <span><i class="fas fa-map-marker-alt text-accent me-1"></i> {{ event.location
+                                        }}</span>
+                                </div>
+                            </div>
+                            <div>
+                                <a href="{{ event.rsvp_link }}" class="btn btn-sm btn-glow rounded-pill">RSVP</a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="glass-card p-4 text-center text-white-50">
+                    <i class="fas fa-satellite fa-3x mb-3 opacity-50"></i>
+                    <p>No upcoming missions detected in range.</p>
+                </div>
+                {% endif %}
+            </section>
+
+            <!-- Recent Videos -->
+            <section class="fade-in-up" style="animation-delay: 0.4s;">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 class="h4 border-start border-4 border-primary ps-3 mb-0">Recent Transmissions</h3>
+                    <a href="{% url 'videos' %}" class="btn btn-sm btn-outline-glow rounded-pill px-3">View Library</a>
+                </div>
+                <div class="row g-3">
+                    {% for video in latest_videos %}
+                    <div class="col-md-4">
+                        <div class="glass-card p-0 overflow-hidden h-100">
+                            <div class="ratio ratio-16x9">
+                                <iframe src="{{ video.embed_url }}" allowfullscreen></iframe>
+                            </div>
+                            <div class="p-3">
+                                <h6 class="mb-1 text-truncate" title="{{ video.title }}">{{ video.title }}</h6>
+                                <small class="text-white-50">by {{ video.creator.username }}</small>
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="col-12">
+                        <p class="text-white-50">No transmissions received.</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4 fade-in-up" style="animation-delay: 0.6s;">
+            <div class="glass-card p-4">
+                <h4 class="mb-4 text-center">Control Panel</h4>
+                <div class="d-grid gap-3">
+                    <a href="{% url 'stellarium' %}" class="btn btn-outline-glow btn-lg text-start">
+                        <i class="fas fa-star me-3 text-accent"></i> Sky Map
+                    </a>
+                    <a href="{% url 'learning' %}" class="btn btn-outline-glow btn-lg text-start">
+                        <i class="fas fa-book-open me-3 text-accent"></i> Learning Hub
+                    </a>
+                    <a href="{% url 'profile' %}" class="btn btn-outline-glow btn-lg text-start">
+                        <i class="fas fa-user-astronaut me-3 text-accent"></i> My Profile
+                    </a>
+                </div>
+
+                <hr class="border-white opacity-25 my-4">
+
+                <div class="text-center">
+                    <small class="text-uppercase text-white-50 ls-1">System Status</small>
+                    <div class="d-flex align-items-center justify-content-center gap-2 mt-2">
+                        <span class="badge bg-success rounded-pill">ONLINE</span>
+                        <span class="small text-accent">SAPS-NET v2.0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

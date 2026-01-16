@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="glass-card p-5 fade-in-up">
+
+                <div class="text-center mb-5">
+                    <div class="position-relative d-inline-block mb-3">
+                        {% if user.profile.avatar %}
+                        <img src="{{ user.profile.avatar.url }}" alt="Avatar"
+                            class="rounded-circle border border-4 border-primary"
+                            style="width: 150px; height: 150px; object-fit: cover; box-shadow: 0 0 20px rgba(123, 44, 191, 0.5);">
+                        {% else %}
+                        <div class="rounded-circle bg-transparent-dark border border-4 border-primary d-flex align-items-center justify-content-center"
+                            style="width: 150px; height: 150px; box-shadow: 0 0 20px rgba(123, 44, 191, 0.5);">
+                            <i class="fas fa-user-astronaut fa-4x text-accent"></i>
+                        </div>
+                        {% endif %}
+                        <div class="position-absolute bottom-0 end-0">
+                            <span class="badge bg-primary rounded-pill p-2"><i class="fas fa-pen"></i></span>
+                        </div>
+                    </div>
+
+                    <h2 class="h3 fw-bold mb-1">{{ user.get_full_name|default:user.username }}</h2>
+                    <p class="text-accent mb-2">{{ user.profile.role }}</p>
+                    <p class="text-white-50 mb-0">{{ user.email }}</p>
+                </div>
+
+                <hr class="border-white opacity-10 my-4">
+
+                <h4 class="mb-4 text-center">Update Mission Profile</h4>
+
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label text-white-50">Avatar</label>
+                        {{ form.avatar }}
+                        <div class="form-text text-white-50 opacity-50">Upload a new profile picture. Max size 2MB.
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label text-white-50">Bio / Mission Statement</label>
+                        {{ form.bio }}
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-glow btn-lg rounded-pill">Save Changes</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Form Customization */
+    input[type="text"],
+    input[type="email"],
+    textarea,
+    input[type="file"] {
+        background: rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: white;
+        border-radius: 10px;
+        padding: 0.8rem;
+        width: 100%;
+        display: block;
+    }
+
+    input:focus,
+    textarea:focus {
+        outline: none;
+        border-color: var(--accent-glow);
+        background: rgba(0, 0, 0, 0.3);
+        box-shadow: 0 0 10px rgba(123, 44, 191, 0.2);
+    }
+</style>
+{% endblock %}
